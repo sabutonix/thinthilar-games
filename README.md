@@ -12,12 +12,12 @@ Free, phone-first Burmese games. Static files only, hosted on GitHub Pages.
 | `tools/build_puzzles.py` | Made the first `puzzles.json` from the word lists. **Do not re-run on the live site** — it reshuffles everything. Add new puzzles by appending to `puzzles.json`. |
 | `tools/build_page.py` | Builds `pahaeli/index.html` from the template + puzzles |
 | `egg/` | ဥလေး Little Egg — pocket pet. `egg/index.html` (whole game, no build step) + `egg/sprites.js` (pixel art, animal list, rarity chances) |
-| `farm/`, `car/` | Future games |
+| `farm/` | Farm game, with logic in `farm/game.js` |
 
 ## Making a change
 1. Edit `pahaeli/src/game.template.html`, or append new puzzles to the end of the lists in `pahaeli/src/puzzles.json`.
 2. `python3 tools/build_page.py`
-3. Commit and push — the live site updates in about a minute.
+3. Merge the reviewed branch into `main` — the live site updates in about a minute.
 
 ## Important rules
 - Puzzle #1 is 8 Nov 2026 (midnight Myanmar time). **Never change `EPOCH`** or the order of existing puzzles — it would change everyone's daily puzzle and break streaks. Only add new puzzles at the **end** of each list.
@@ -40,3 +40,20 @@ Free, phone-first Burmese games. Static files only, hosted on GitHub Pages.
 
 ## Data sources (open licences)
 myanmartools/myanmar-words (MIT), kanaung/wordlists, ye-kyaw-thu/myWord (MIT), vincent-paing/BurmeseProverbDataSet (WTFPL). Groups categories written by hand.
+
+## Working from Codex Cloud or another computer
+
+Select sabutonix/thinthilar-games and the working branch in Codex Cloud.
+Ask Codex to read [AGENTS.md](AGENTS.md) and resume from the latest commit.
+On a new computer, install Git and GitHub CLI, run `gh auth login`, then
+`gh repo clone OWNER/REPO` using the full name above. Open the cloned folder.
+
+1. Check `git status` for local changes. Start new work from updated main with
+   `git switch -c feature/my-task`. To resume, run `git fetch origin`,
+   `git switch feature/my-task` and `git pull --ff-only`. Use the actual branch name.
+2. Run `bash .github/check.sh`. Pull requests to main run this check automatically.
+3. Stage only intended files, inspect `git diff --cached`, commit with a short
+   handoff in the message and run `git push -u origin HEAD`. In Cloud, publish
+   the branch or create a PR before leaving.
+4. Continue on the same branch elsewhere. Unpushed files stay on the original machine.
+   Review the PR before merging because main triggers deployment.
