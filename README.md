@@ -12,12 +12,12 @@ Free, phone-first Burmese games. Static files only, hosted on GitHub Pages.
 | `tools/build_puzzles.py` | Made the first `puzzles.json` from the word lists. **Do not re-run on the live site** — it reshuffles everything. Add new puzzles by appending to `puzzles.json`. |
 | `tools/build_page.py` | Builds `pahaeli/index.html` from the template + puzzles |
 | `egg/` | ဥလေး Little Egg — pocket pet. `egg/index.html` (whole game, no build step) + `egg/sprites.js` (pixel art, animal list, rarity chances) |
-| `farm/`, `car/` | Future games |
+| `farm/` | Farm game, with logic in `farm/game.js` |
 
 ## Making a change
 1. Edit `pahaeli/src/game.template.html`, or append new puzzles to the end of the lists in `pahaeli/src/puzzles.json`.
 2. `python3 tools/build_page.py`
-3. Commit and push — the live site updates in about a minute.
+3. Merge the reviewed branch into `main` — the live site updates in about a minute.
 
 ## Important rules
 - Puzzle #1 is 8 Nov 2026 (midnight Myanmar time). **Never change `EPOCH`** or the order of existing puzzles — it would change everyone's daily puzzle and break streaks. Only add new puzzles at the **end** of each list.
@@ -40,3 +40,32 @@ Free, phone-first Burmese games. Static files only, hosted on GitHub Pages.
 
 ## Data sources (open licences)
 myanmartools/myanmar-words (MIT), kanaung/wordlists, ye-kyaw-thu/myWord (MIT), vincent-paing/BurmeseProverbDataSet (WTFPL). Groups categories written by hand.
+
+## Working from Codex Cloud or another computer
+
+Select sabutonix/thinthilar-games in Codex Cloud and choose the working branch.
+Ask Codex to read [AGENTS.md](AGENTS.md) and continue from the latest commit.
+On a new computer with GitHub CLI, sign in with  and run
+ once. Open the cloned folder.
+
+1. Start new work from updated main with .
+   To resume, run , M	README.md and
+   Already up to date.. Substitute the actual branch name. Check for local edits first.
+2. Run built pahaeli/index.html 186820. Pull requests to main run this check automatically.
+3. Review On branch feature/my-change
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.github/
+	AGENTS.md
+	thinthilar-games/
+
+no changes added to commit (use "git add" and/or "git commit -a"), stage only intended files, inspect ,
+   commit with a short handoff in the message and run branch 'feature/my-change' set up to track 'origin/feature/my-change'..
+   In Cloud, publish the branch or create a PR before leaving.
+4. Continue on the same branch elsewhere. Unpushed files stay on the original machine.
+   Review the PR before merging because main triggers deployment.
