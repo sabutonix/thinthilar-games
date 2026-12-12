@@ -43,29 +43,17 @@ myanmartools/myanmar-words (MIT), kanaung/wordlists, ye-kyaw-thu/myWord (MIT), v
 
 ## Working from Codex Cloud or another computer
 
-Select sabutonix/thinthilar-games in Codex Cloud and choose the working branch.
-Ask Codex to read [AGENTS.md](AGENTS.md) and continue from the latest commit.
-On a new computer with GitHub CLI, sign in with  and run
- once. Open the cloned folder.
+Select sabutonix/thinthilar-games and the working branch in Codex Cloud.
+Ask Codex to read [AGENTS.md](AGENTS.md) and resume from the latest commit.
+On a new computer, install Git and GitHub CLI, run `gh auth login`, then
+`gh repo clone OWNER/REPO` using the full name above. Open the cloned folder.
 
-1. Start new work from updated main with .
-   To resume, run , M	README.md and
-   Already up to date.. Substitute the actual branch name. Check for local edits first.
-2. Run built pahaeli/index.html 186820. Pull requests to main run this check automatically.
-3. Review On branch feature/my-change
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   README.md
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	.github/
-	AGENTS.md
-	thinthilar-games/
-
-no changes added to commit (use "git add" and/or "git commit -a"), stage only intended files, inspect ,
-   commit with a short handoff in the message and run branch 'feature/my-change' set up to track 'origin/feature/my-change'..
-   In Cloud, publish the branch or create a PR before leaving.
+1. Check `git status` for local changes. Start new work from updated main with
+   `git switch -c feature/my-task`. To resume, run `git fetch origin`,
+   `git switch feature/my-task` and `git pull --ff-only`. Use the actual branch name.
+2. Run `bash .github/check.sh`. Pull requests to main run this check automatically.
+3. Stage only intended files, inspect `git diff --cached`, commit with a short
+   handoff in the message and run `git push -u origin HEAD`. In Cloud, publish
+   the branch or create a PR before leaving.
 4. Continue on the same branch elsewhere. Unpushed files stay on the original machine.
    Review the PR before merging because main triggers deployment.
